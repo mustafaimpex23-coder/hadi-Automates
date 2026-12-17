@@ -507,8 +507,35 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
 .badge--demo { color: #4ade9a; border-color: rgba(74, 222, 154, .35); background: rgba(74, 222, 154, .06); }
-.badge--prototype { color: var(--amber); border-color: rgba(242, 180, 90, .4); background: rgba(242, 180, 90, .07); }
-.badge--learning { color: var(--violet); border-color: rgba(201, 61, 98, .4); background: rgba(201, 61, 98, .08); }
+.badge--functional { color: #4ade9a; border-color: rgba(74, 222, 154, .35); background: rgba(74, 222, 154, .06); }
+.badge--ai { color: var(--cyan); border-color: color-mix(in srgb, var(--cyan) 40%, transparent); background: color-mix(in srgb, var(--cyan) 7%, transparent); }
+.badge--agent { color: #f08a9a; border-color: rgba(240, 138, 154, .4); background: rgba(240, 138, 154, .08); }
+
+/* Category navigation */
+.cat-nav { margin: 0 0 8px; }
+.cat-nav ul {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  list-style: none; margin: 0; padding: 0;
+}
+@media (max-width: 719px) {
+  .cat-nav ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; margin-inline: -4px; padding-inline: 4px; }
+  .cat-nav ul::-webkit-scrollbar { display: none; }
+}
+.cat-nav a {
+  display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+  min-height: 44px; padding: 0 16px; border-radius: 999px;
+  font-size: .9rem; font-weight: 500; color: var(--text); text-decoration: none;
+  border: 1px solid var(--line-strong); background: rgba(22, 11, 13, .55);
+  transition: border-color .2s, background-color .2s, transform .2s var(--ease);
+}
+.cat-nav a:hover, .cat-nav a:focus-visible { border-color: var(--blue-bright); background: rgba(158, 27, 50, .16); transform: translateY(-1px); }
+.cat-nav .cat-count { font-family: var(--f-mono); font-size: .72rem; color: var(--dim-solid); }
+
+.proj-group { scroll-margin-top: 96px; }
+.proj-group-head { margin: clamp(48px, 6vw, 80px) 0 20px; display: grid; gap: 6px; }
+.proj-group:first-child .proj-group-head { margin-top: clamp(28px, 4vw, 40px); }
+.proj-group-head .subhead { margin: 0; }
+.proj-group-head p { color: var(--muted); max-width: 70ch; margin: 0; }
 
 .proj-list { display: grid; gap: 24px; }
 .proj {
@@ -526,8 +553,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   padding: clamp(22px, 3vw, 36px);
 }
 @media (min-width: 1000px) {
-  .proj--feature { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
+  .proj--feature { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: center; }
 }
+.proj--wide { display: grid; gap: 24px; padding: clamp(22px, 3vw, 36px); }
+.proj-main, .proj-tags { display: grid; gap: 14px; align-content: start; min-width: 0; }
+@media (min-width: 1000px) {
+  .proj--wide .proj-info { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; }
+}
+.proj-flow { min-width: 0; }
 .proj-info { display: grid; gap: 14px; align-content: start; min-width: 0; }
 .proj-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .proj-idx { font-family: var(--f-mono); font-size: .75rem; color: var(--dim-solid); letter-spacing: .12em; }
@@ -549,31 +582,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .subhead {
   font-family: var(--f-display); font-weight: 600; font-size: var(--step-2); letter-spacing: -0.01em;
-  margin: clamp(56px, 7vw, 88px) 0 20px;
+  margin: 0;
   display: flex; align-items: center; gap: 16px;
 }
 .subhead::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-
-.proj-grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
-@media (min-width: 720px) { .proj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1100px) { .proj-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.proj--compact { padding: 22px; display: grid; gap: 16px; align-content: start; }
-.proj--compact h3 { font-size: 1.2rem; }
-.proj--compact .proj-desc { font-size: .94rem; }
-
-/* ---------- Workflow diagram ---------- */
-.wf {
-  --node-bg: #140a0c;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background:
-    radial-gradient(circle at 1px 1px, rgba(200, 130, 140, .16) 1px, transparent 1.4px) 0 0 / 18px 18px,
-    rgba(7, 4, 5, .6);
-  padding: 18px;
-  display: grid; gap: 16px;
-  min-width: 0;
-}
-.wf-lanes { display: grid; gap: 18px; }
 
 /* ---------- Real workflow screenshot ---------- */
 .wf-shot {
@@ -595,7 +607,19 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   display: block; width: 100%; height: auto;
   transition: transform .5s var(--ease);
 }
-.wf-shot-link:hover img, .wf-shot-link:focus-visible img { transform: scale(1.03); }
+/* Feature cards: one consistent frame; the whole screenshot is always visible */
+.proj--feature .wf-shot-link { aspect-ratio: 16 / 10; }
+.proj--feature .wf-shot-link img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.wf-shot-link:hover img, .wf-shot-link:focus-visible img { transform: scale(1.02); }
+/* Wide workflows: swipe sideways on small screens so node labels stay readable */
+.wf-shot-scroll { min-width: 0; }
+@media (max-width: 899px) {
+  .proj--wide .wf-shot-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; overscroll-behavior-x: contain; }
+  .proj--wide .wf-shot-link { width: var(--shot-min, 100%); }
+  .proj--wide .wf-shot-link:hover img { transform: none; }
+}
+.wf-swipe { display: none; }
+@media (max-width: 899px) { .proj--wide .wf-swipe { display: inline; } }
 .wf-shot-zoom {
   position: absolute; right: 10px; bottom: 10px;
   display: inline-flex; align-items: center; gap: 6px;
@@ -608,102 +632,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .wf-shot-link:hover .wf-shot-zoom, .wf-shot-link:focus-visible .wf-shot-zoom { opacity: 1; }
 @media (hover: none) { .wf-shot-zoom { opacity: 1; } }
 .wf-shot .wf-note { margin: 0; }
-.wf-lane { display: grid; gap: 10px; min-width: 0; }
-.wf-lane-label { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-
-/* Vertical (default) */
-.wf-track { display: flex; flex-direction: column; }
-.wf-step { display: flex; flex-direction: column; align-items: stretch; }
-.wf-conn {
-  position: relative; align-self: flex-start;
-  width: 2px; height: 22px; margin-left: 22px;
-  background: var(--line-strong);
-  overflow: hidden;
-}
-.wf-conn::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, var(--blue), var(--cyan));
-  transform: scaleY(0); transform-origin: top;
-  transition: transform .35s var(--ease);
-}
-.wf-conn.is-on::after { transform: scaleY(1); }
-
-.wf-node {
-  position: relative;
-  display: flex; align-items: center; gap: 12px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: var(--node-bg);
-  border: 1px solid var(--line-strong);
-  cursor: default;
-  transition: border-color .3s, box-shadow .3s, background-color .3s, transform .3s var(--ease);
-  min-width: 0;
-}
-.wf-node:hover, .wf-node:focus-visible { border-color: var(--blue-bright); transform: translateY(-1px); }
-.wf-node:focus-visible { outline-offset: 2px; }
-.wf-icon {
-  flex: none; display: grid; place-items: center;
-  width: 30px; height: 30px; border-radius: 8px;
-  border: 1px solid currentColor;
-  color: var(--kind, var(--blue-bright));
-  background: color-mix(in srgb, currentColor 10%, transparent);
-}
-.wf-icon svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.wf-text { display: grid; min-width: 0; }
-.wf-kind { font-family: var(--f-mono); font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim-solid); }
-.wf-label { font-size: .9rem; font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
-
-.wf-node.kind-trigger { --kind: var(--cyan); }
-.wf-node.kind-process { --kind: var(--blue-bright); }
-.wf-node.kind-ai { --kind: var(--violet); }
-.wf-node.kind-integration { --kind: #f08a9a; }
-.wf-node.kind-output { --kind: #3ee08f; }
-
-.wf-node.is-on {
-  border-color: var(--kind);
-  background: color-mix(in srgb, var(--kind) 12%, var(--node-bg));
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--kind) 40%, transparent), 0 0 26px -6px var(--kind);
-}
-.wf-node.is-current .wf-icon { animation: nodePulse .7s var(--ease); }
-@keyframes nodePulse { 40% { transform: scale(1.18); } }
-
-.wf-node { flex-wrap: wrap; }
-.wf-branches { display: flex; flex-wrap: wrap; gap: 6px; flex-basis: 100%; padding: 2px 0 2px 42px; }
-.wf-branch {
-  font-family: var(--f-mono); font-size: .7rem;
-  padding: 3px 8px; border-radius: 6px;
-  border: 1px dashed var(--line-strong); color: var(--muted);
-  transition: color .3s, border-color .3s, background-color .3s;
-}
-.wf-branch.is-on { color: var(--text); border-style: solid; border-color: var(--violet); background: rgba(201, 61, 98, .14); }
-
-/* Horizontal (featured cards on wide screens) */
-@media (min-width: 900px) {
-  .wf--h .wf-track { flex-direction: row; align-items: stretch; }
-  .wf--h .wf-step { flex-direction: row; align-items: center; flex: 1 1 0; min-width: 0; }
-  .wf--h .wf-conn { width: auto; flex: 0 0 18px; height: 2px; margin: 0; align-self: center; }
-  .wf--h .wf-conn::after { background: linear-gradient(90deg, var(--blue), var(--cyan)); transform: scaleX(0); transform-origin: left; }
-  .wf--h .wf-conn.is-on::after { transform: scaleX(1); }
-  .wf--h .wf-node { flex-direction: column; align-items: flex-start; flex: 1 1 0; height: 100%; padding: 12px 10px; gap: 10px; }
-  .wf--h .wf-label { font-size: .84rem; }
-  .wf--h .wf-node { flex-wrap: nowrap; }
-  .wf--h .wf-branches { padding: 0; flex-direction: column; align-items: stretch; }
-  .wf--h .wf-step--branching { flex-grow: 1.4; }
-}
-
-.wf-foot { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.wf-play {
-  display: inline-flex; align-items: center; gap: 8px;
-  min-height: 40px; padding: 0 14px; border-radius: 10px;
-  font: 600 .85rem var(--f-body);
-  color: var(--text); background: rgba(158, 27, 50, .14);
-  border: 1px solid rgba(158, 27, 50, .45);
-  cursor: pointer; transition: background-color .2s, border-color .2s;
-}
-.wf-play:hover { background: rgba(158, 27, 50, .26); border-color: var(--blue-bright); }
-.wf-play svg { width: 14px; height: 14px; fill: currentColor; }
-.wf-detail { flex: 1 1 220px; min-width: 0; font-size: .85rem; color: var(--muted); }
-.wf-detail strong { color: var(--text); font-weight: 600; }
 .wf-note { font-family: var(--f-mono); font-size: .68rem; letter-spacing: .04em; color: var(--dim-solid); border-top: 1px solid var(--line); padding-top: 10px; }
 
 /* ---------- Services ---------- */
@@ -911,28 +839,6 @@ main, .footer { position: relative; z-index: 1; }
 @property --ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
 @keyframes spinBorder { to { --ang: 360deg; } }
 
-/* Workflow: connectors carry a continuous travelling pulse once lit */
-.wf-conn::before {
-  content: ""; position: absolute; z-index: 1; width: 6px; height: 6px; border-radius: 50%;
-  background: #fff; box-shadow: 0 0 8px var(--cyan), 0 0 14px var(--blue);
-  left: -2px; top: -6px; opacity: 0;
-}
-.wf-conn.is-on::before { animation: travelV 1.6s linear infinite; }
-@keyframes travelV { 0% { top: -6px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
-@media (min-width: 900px) {
-  .wf--h .wf-conn { overflow: visible; }
-  .wf--h .wf-conn::before { top: -2px; left: -6px; }
-  .wf--h .wf-conn.is-on::before { animation: travelH 1.6s linear infinite; }
-}
-@keyframes travelH { 0% { left: -6px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
-.wf-node.is-current::after {
-  content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
-  border: 1px solid var(--kind); animation: ripple 1s var(--ease) forwards;
-}
-@keyframes ripple { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(1.12); } }
-.wf-play svg { transition: transform .3s var(--ease); }
-.wf-play:hover svg { transform: scale(1.25); }
-
 /* Tech marquee */
 .marquee {
   position: relative; z-index: 1; overflow: hidden;
@@ -1118,22 +1024,16 @@ main, .footer { position: relative; z-index: 1; }
       <div class="section-head">
         <p class="eyebrow">Projects</p>
         <h2 class="h2" id="projects-title">Selected Automation Projects</h2>
-        <p class="lead">Hands-on projects exploring AI assistants, workflow orchestration, application integrations, and intelligent retrieval.</p>
+        <p class="lead">Real n8n workflows I have built and tested: AI agents, business process automation, API integrations and retrieval-augmented generation.</p>
         <p class="disclosure">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-          All projects below are personal demos and learning projects, not paid client work. Some projects show real screenshots of their n8n workflows; the others use illustrative diagrams, where pressing “Play workflow” runs a visual simulation only. Nothing on this page connects to Telegram, Slack, Gmail or any other live service.
+          Every screenshot below is taken directly from my n8n editor. Click or tap any screenshot to view it full size.
         </p>
-        <ul class="legend" aria-label="Status legend">
-          <li><span class="badge badge--demo">Working personal demo</span></li>
-          <li><span class="badge badge--prototype">In progress · Prototype</span></li>
-          <li><span class="badge badge--learning">Learning project</span></li>
-        </ul>
       </div>
 
-      <div class="proj-list" id="featured-projects"></div>
+      <nav class="cat-nav" aria-label="Project categories"><ul id="cat-nav-list"></ul></nav>
 
-      <h3 class="subhead" id="integrations-title">Integration demos</h3>
-      <div class="proj-grid" id="compact-projects" aria-labelledby="integrations-title"></div>
+      <div id="project-groups"></div>
     </div>
   </section>
 
@@ -1256,290 +1156,193 @@ const CONFIG = {
 };
 
 /* ---------------- 2. Projects ----------------
-   status: "demo" | "prototype" | "learning"
-   layout: "feature" (large row) | "compact" (grid card)
-   node kind: trigger | process | ai | integration | output
-   tech:      technologies used in the project
-   explored:  technologies explored around it (not confirmed dependencies)
------------------------------------------------- */
+   Every project is a real, tested n8n workflow with its own screenshot.
+   category: id from PROJECT_CATEGORIES
+   status:   "functional" | "ai" | "agent"  (see STATUS below)
+   layout:   "feature" (text beside screenshot) | "wide" (screenshot full width, for long workflows)
+   screenshot.minWidth: on small screens a wide screenshot scrolls sideways at this width (px) */
+const PROJECT_CATEGORIES = [
+  { id: "ai-agents", title: "AI Agents & Assistants", blurb: "Conversational assistants that use language models, memory and tools to answer in the apps people already use." },
+  { id: "business-automation", title: "Business Process Automation", blurb: "End-to-end workflows that capture, route and follow up on business data across CRM, email, chat and spreadsheets." },
+  { id: "api-integrations", title: "API Integrations & Scheduled Reports", blurb: "Workflows that call external APIs on a schedule and turn the results into AI-written emails." },
+  { id: "data-rag", title: "Data Management & RAG", blurb: "Pipelines that load documents into vector databases and answer questions from them." },
+];
+
 const PROJECTS = [
   {
     id: "telegram-ai-assistant",
-    title: "Telegram AI Assistant",
-    status: "demo",
+    category: "ai-agents",
+    title: "Telegram AI Assistant with Voice, Search and Image Replies",
+    status: "agent",
+    layout: "wide",
+    description:
+      "A Telegram bot that accepts text and voice messages, answers through a Google Gemini AI agent with memory, live Google search and a knowledge base, and replies with text, voice or a generated image.",
+    features: [
+      "Routes text, voice and unsupported messages",
+      "Voice notes transcribed with Gemini",
+      "AI agent with conversation memory",
+      "Google search through SerpApi",
+      "Knowledge-base lookup in a Qdrant vector store",
+      "Image replies through the Cloudflare API",
+      "Voice replies through the ElevenLabs API",
+      "Typing indicator and error fallbacks",
+    ],
+    tech: ["n8n", "Telegram", "Google Gemini", "SerpApi", "Qdrant", "Cloudflare API", "ElevenLabs API"],
+    screenshot: {
+      src: "telegram-workflow.jpg", w: 1475, h: 565, minWidth: 900,
+      alt: "n8n workflow: Telegram Trigger and typing indicator, a Switch routing text, voice and other messages, voice transcription with Gemini, an AI Agent with a Google Gemini chat model, simple memory, Google search via SerpApi and a shop-knowledge vector store, then If nodes that send a photo via a Cloudflare HTTP request, audio via an ElevenLabs HTTP request, or a text message back to Telegram, with error and fallback replies.",
+    },
+  },
+  {
+    id: "slack-knowledge-assistant",
+    category: "ai-agents",
+    title: "Slack AI Knowledge Assistant",
+    status: "agent",
     layout: "feature",
     description:
-      "An AI-powered Telegram bot that combines conversational AI with text-to-image generation, voice interaction, and inline queries.",
-    features: ["Text AI chat", "Text-to-image generation", "Voice interaction", "Inline queries"],
-    tech: ["n8n", "Telegram", "AI model integration"],
-    explored: [],
+      "Listens for Slack messages and replies in Slack with a Google Gemini AI agent that remembers the conversation and searches a Pinecone knowledge base for relevant information.",
+    features: ["Slack event trigger", "Conversation memory", "Pinecone vector search as an agent tool", "Ollama embeddings", "Replies posted back to Slack"],
+    tech: ["n8n", "Slack", "Google Gemini", "Pinecone", "Ollama"],
     screenshot: {
-      src: "telegram-workflow.jpg",
-      alt: "n8n workflow: Telegram Trigger, a Switch routing text, voice and other messages, voice transcription, an AI Agent with Google Gemini, memory, Google search and a shop knowledge base, then image, audio and text replies sent back to Telegram.",
-      caption: "The actual n8n workflow behind the Telegram assistant.",
+      src: "slack-workflow.jpg", w: 1155, h: 530,
+      alt: "n8n workflow: Slack Trigger into an AI Agent using a Google Gemini chat model, simple memory and a Pinecone Vector Store tool with Ollama embeddings, then a Slack send message node.",
     },
-    workflow: {
-      summary: "A Telegram message arrives, the AI step interprets it, and the workflow routes it to the right feature before replying in Telegram.",
-      lanes: [
-        {
-          nodes: [
-            { kind: "trigger", icon: "send", label: "Telegram Trigger", desc: "Starts the workflow when a user messages the bot or uses an inline query." },
-            { kind: "ai", icon: "spark", label: "AI Processing", desc: "The AI model reads the incoming message to work out what the user wants." },
-            {
-              kind: "process", icon: "split", label: "Feature Routing",
-              desc: "Sends the request down the matching feature branch.",
-              branches: ["Text chat", "Image generation", "Voice", "Inline query"],
-            },
-            { kind: "output", icon: "reply", label: "Response to Telegram", desc: "Sends the text, image or voice result back to the user in Telegram." },
-          ],
-        },
-      ],
+  },
+  {
+    id: "conversational-chatbot",
+    category: "ai-agents",
+    title: "Conversational AI Chatbot",
+    status: "agent",
+    layout: "feature",
+    description:
+      "A chat assistant built on n8n's chat trigger, using a Google Gemini model with session memory so it can follow a multi-turn conversation.",
+    features: ["Chat message trigger", "Google Gemini chat model", "Session memory for context"],
+    tech: ["n8n", "n8n Chat", "Google Gemini"],
+    screenshot: {
+      src: "basic-chatbot-workflow.jpg", w: 550, h: 330,
+      alt: "n8n workflow: When chat message received, into an AI Agent with a Google chat model and simple memory.",
+    },
+  },
+  {
+    id: "agent-vs-llm-router",
+    category: "ai-agents",
+    title: "Smart Router: AI Agent or LLM Chain",
+    status: "ai",
+    layout: "feature",
+    description:
+      "Each chat message is checked by a condition and sent either to a Gemini AI agent with memory and a Wikipedia tool, or to a lighter Gemini LLM chain for a direct answer.",
+    features: ["Conditional routing with an If node", "AI agent with Wikipedia lookup", "Conversation memory on the agent path", "Lightweight LLM chain path"],
+    tech: ["n8n", "n8n Chat", "Google Gemini", "Wikipedia"],
+    screenshot: {
+      src: "llm-vs-agent-workflow.jpg", w: 815, h: 590,
+      alt: "n8n workflow: When chat message received, into an If node; the true branch goes to an AI Agent with a Google Gemini chat model, simple memory and a Wikipedia tool; the false branch goes to a Basic LLM Chain with a second Google Gemini chat model.",
+    },
+  },
+  {
+    id: "speed-to-lead",
+    category: "business-automation",
+    title: "Speed-to-Lead: Capture, CRM, Alerts and Follow-up",
+    status: "functional",
+    layout: "wide",
+    description:
+      "Captures leads from an n8n form or a website webhook, cleans and validates them, creates or updates the contact in HubSpot, emails the lead a confirmation, alerts Slack by priority and logs everything to Google Sheets. Two days later it checks HubSpot status and Gmail replies, and sends one follow-up only if nobody has responded.",
+    features: [
+      "Two intake paths: n8n form and website webhook",
+      "Lead clean-up and email validation",
+      "Invalid leads logged to a Rejected sheet",
+      "HubSpot create-or-update, no duplicates",
+      "Instant Gmail confirmation to the lead",
+      "Slack alerts routed by priority: hot, support, new",
+      "Waits 2 days, then checks HubSpot status and Gmail replies",
+      "Conditional follow-up with outcome logging",
+    ],
+    tech: ["n8n", "Webhook", "HubSpot", "Gmail", "Slack", "Google Sheets", "JavaScript"],
+    screenshot: {
+      src: "speed-to-lead-workflow.jpg", w: 1372, h: 282, minWidth: 1250,
+      alt: "n8n workflow in three stages. Capture and clean: n8n form or website webhook, Normalize Lead code node, Email valid check with invalid leads logged to Google Sheets. Save, confirm, alert: HubSpot create or update contact, Gmail confirmation, route by priority to Slack hot lead, support request or new lead alerts, then log new lead to Google Sheets. Follow up: wait 2 days, HubSpot status check, Gmail reply check, decide follow-up, send Gmail follow-up if needed and log the outcome.",
     },
   },
   {
     id: "ai-client-onboarding",
-    title: "AI Client Onboarding",
-    status: "demo",
+    category: "business-automation",
+    title: "AI Client Onboarding Emails",
+    status: "ai",
     layout: "feature",
     description:
-      "A form-triggered onboarding workflow where two AI agents read a new client's submission and draft personalised Gmail messages.",
-    features: ["Form submission trigger", "Two parallel AI agents", "Structured AI output", "Automatic Gmail messages"],
-    tech: ["n8n", "Google Gemini", "Gmail", "Form trigger"],
-    explored: [],
+      "When a new client submits the onboarding form, two Google Gemini AI agents each read the submission, return structured output, and send their own personalised email through Gmail.",
+    features: ["Form submission trigger", "Two parallel Gemini AI agents", "Structured output parsing", "Automatic Gmail delivery"],
+    tech: ["n8n", "n8n Form", "Google Gemini", "Gmail"],
     screenshot: {
-      src: "client-onboarding-workflow.jpg",
+      src: "client-onboarding-workflow.jpg", w: 1315, h: 716,
       alt: "n8n workflow: On form submission, Edit Fields, then two AI Agents each using a Google Gemini chat model and a Structured Output Parser, each sending a Gmail message.",
-      caption: "The actual n8n workflow for client onboarding.",
     },
-    workflow: { summary: "", lanes: [] },
   },
   {
-    id: "slack-ai-chatbot",
-    title: "Slack AI Chatbot",
-    status: "demo",
+    id: "scheduled-quote-emails",
+    category: "api-integrations",
+    title: "Scheduled AI Quote Emails with Sheet Logging",
+    status: "ai",
     layout: "feature",
     description:
-      "An AI chatbot integrated with Slack that receives messages and responds through an AI-powered workflow.",
-    features: ["Receives Slack messages", "AI-generated replies"],
-    tech: ["n8n", "Slack", "Google Gemini", "Pinecone", "Ollama embeddings"],
-    explored: [],
+      "Runs on a schedule, checks conditions, reads rows from Google Sheets and fetches a quote from the ZenQuotes API. A Gemini AI agent with a Wikipedia tool writes the message, which is sent with Gmail and logged back to the sheet.",
+    features: ["Schedule and manual triggers", "Conditional checks before sending", "Google Sheets read and append", "ZenQuotes API via HTTP request", "AI agent with Wikipedia tool and memory", "Gmail delivery"],
+    tech: ["n8n", "Google Sheets", "ZenQuotes API", "Google Gemini", "Wikipedia", "Gmail"],
     screenshot: {
-      src: "slack-workflow.jpg",
-      alt: "n8n workflow: Slack Trigger into an AI Agent using a Google Gemini chat model, simple memory and a Pinecone vector store tool with Ollama embeddings, then a Slack send message node.",
-      caption: "The actual n8n workflow behind the Slack chatbot.",
-    },
-    workflow: {
-      summary: "A Slack message triggers an n8n workflow, the AI step generates a reply, and the reply is posted back to Slack.",
-      lanes: [
-        {
-          nodes: [
-            { kind: "trigger", icon: "chat", label: "Slack Message", desc: "A message in Slack starts the workflow." },
-            { kind: "process", icon: "flow", label: "n8n Workflow", desc: "n8n receives the event and prepares the message for the AI step." },
-            { kind: "ai", icon: "spark", label: "AI Processing", desc: "The AI model generates a response to the message." },
-            { kind: "output", icon: "reply", label: "Slack Response", desc: "The generated reply is posted back to Slack." },
-          ],
-        },
-      ],
+      src: "scheduled-workflow.jpg", w: 1465, h: 455,
+      alt: "n8n workflow: Schedule Trigger, If, Get rows from Google Sheets, If, HTTP Request to the ZenQuotes API, an AI Agent with Google Gemini, memory and a Wikipedia tool, then Gmail send message and append row in Google Sheets.",
     },
   },
   {
-    id: "rag-vector-search",
-    title: "RAG and Vector Search Workflow",
-    status: "prototype",
+    id: "weather-report",
+    category: "api-integrations",
+    title: "Automated AI Weather Report",
+    status: "ai",
     layout: "feature",
     description:
-      "An experimental retrieval-augmented generation workflow exploring embeddings, vector search, and context-aware AI responses.",
-    features: ["Embeddings", "Vector search", "Context-aware responses"],
-    tech: ["n8n", "Pinecone", "Ollama embeddings", "Groq", "Google Drive"],
-    explored: [],
+      "On a schedule or on demand, fetches weather data from the OpenWeather API, has a Google Gemini AI agent turn it into a readable update, and emails it through Gmail.",
+    features: ["Schedule and manual triggers", "OpenWeather API via HTTP request", "AI-written weather summary", "Gmail delivery"],
+    tech: ["n8n", "OpenWeather API", "Google Gemini", "Gmail"],
     screenshot: {
-      src: "rag-workflow.jpg",
-      alt: "Two n8n workflows: a file downloaded from Google Drive is embedded with Ollama and stored in Pinecone; a chat message goes to a Question and Answer Chain using a Groq chat model and a Pinecone vector store retriever.",
-      caption: "The actual n8n workflows: loading documents into Pinecone, and answering chat questions from them.",
-    },
-    workflow: {
-      summary: "Illustrative architecture of the prototype: content is processed into embeddings, stored in a vector store, and retrieved as context for the model's answer. Still in progress.",
-      lanes: [
-        {
-          nodes: [
-            { kind: "trigger", icon: "doc", label: "Knowledge Source", desc: "The documents or text the assistant should answer from." },
-            { kind: "process", icon: "cut", label: "Text Processing", desc: "Text is cleaned and split into smaller chunks." },
-            { kind: "ai", icon: "grid", label: "Embeddings", desc: "Each chunk is turned into a vector embedding." },
-            { kind: "integration", icon: "db", label: "Vector Store", desc: "Embeddings are stored so similar content can be found later." },
-            { kind: "process", icon: "search", label: "Retrieval", desc: "The most relevant chunks are found for a question." },
-            { kind: "output", icon: "spark", label: "LLM Response", desc: "The model answers using the retrieved context." },
-          ],
-        },
-      ],
-    },
-  },
-  {
-    id: "llm-vs-basic-bot",
-    title: "LLM vs Basic Bot",
-    status: "learning",
-    layout: "feature",
-    description:
-      "A practical exploration of the differences between rule-based bot logic and LLM-powered conversational workflows.",
-    features: ["Rule-based logic", "LLM-generated responses", "Side-by-side comparison"],
-    tech: ["n8n", "LLM integration"],
-    explored: [],
-    workflow: {
-      summary: "Both approaches have a place: rules are predictable for known questions, while an LLM can respond to open-ended input using the context it is given.",
-      lanes: [
-        {
-          label: "Basic bot",
-          nodes: [
-            { kind: "trigger", icon: "chat", label: "User message", desc: "The same message enters both bots." },
-            { kind: "process", icon: "list", label: "Match rules", desc: "The message is checked against predefined rules or keywords." },
-            { kind: "output", icon: "reply", label: "Predefined reply", desc: "A fixed response is returned for the matched rule." },
-          ],
-        },
-        {
-          label: "LLM workflow",
-          nodes: [
-            { kind: "trigger", icon: "chat", label: "User message", desc: "The same message enters both bots." },
-            { kind: "process", icon: "doc", label: "Add context", desc: "Instructions and any available context are attached to the input." },
-            { kind: "ai", icon: "spark", label: "Model generates", desc: "The language model generates a response from the input and context." },
-            { kind: "output", icon: "reply", label: "Generated reply", desc: "The model-generated response is returned to the user." },
-          ],
-        },
-      ],
-    },
-  },
-  {
-    id: "google-sheets-automation",
-    title: "Google Sheets Automation",
-    status: "demo",
-    layout: "compact",
-    description:
-      "Workflow automation using Google Sheets to connect data with other steps in an automated process.",
-    tech: ["n8n", "Google Sheets"],
-    workflow: {
-      summary: "Sheet data is read or written as one step in a larger workflow.",
-      lanes: [{
-        nodes: [
-          { kind: "trigger", icon: "bolt", label: "Trigger", desc: "Something starts the workflow." },
-          { kind: "integration", icon: "table", label: "Google Sheets", desc: "Rows are read from or written to a sheet." },
-          { kind: "process", icon: "flow", label: "Data Processing", desc: "The data is shaped for the next step." },
-          { kind: "output", icon: "next", label: "Next Workflow Step", desc: "The processed data continues through the workflow." },
-        ],
-      }],
-    },
-  },
-  {
-    id: "gmail-automation",
-    title: "Gmail Automation",
-    status: "demo",
-    layout: "compact",
-    description: "Exploration of Gmail nodes and email-related automation through n8n.",
-    tech: ["n8n", "Gmail"],
-    workflow: {
-      summary: "A workflow performs a Gmail action and processes what comes back.",
-      lanes: [{
-        nodes: [
-          { kind: "trigger", icon: "bolt", label: "Workflow Trigger", desc: "Something starts the workflow." },
-          { kind: "integration", icon: "mail", label: "Gmail Action", desc: "A Gmail node performs an email-related action." },
-          { kind: "output", icon: "check", label: "Process Result", desc: "The result of the Gmail action is handled." },
-        ],
-      }],
-    },
-  },
-  {
-    id: "form-submission-automation",
-    title: "Form Submission Automation",
-    status: "demo",
-    layout: "compact",
-    description:
-      "An n8n workflow that starts when a form is submitted and passes the submitted information into subsequent automation steps.",
-    tech: ["n8n", "Form trigger"],
-    workflow: {
-      summary: "Submitted form data flows into the steps that follow.",
-      lanes: [{
-        nodes: [
-          { kind: "trigger", icon: "form", label: "Form Submission", desc: "A visitor submits a form." },
-          { kind: "trigger", icon: "hook", label: "Webhook / Trigger", desc: "The submission starts the n8n workflow." },
-          { kind: "process", icon: "flow", label: "Process Data", desc: "The submitted fields are prepared for later steps." },
-          { kind: "output", icon: "next", label: "Next Step", desc: "The data is passed on to the next step in the workflow." },
-        ],
-      }],
-    },
-  },
-  {
-    id: "webhook-integration",
-    title: "Webhook Integration",
-    status: "demo",
-    layout: "compact",
-    description: "Webhook-based workflows that receive incoming requests and trigger automated processing.",
-    tech: ["n8n", "Webhooks"],
-    workflow: {
-      summary: "An incoming request hits a webhook and the workflow responds.",
-      lanes: [{
-        nodes: [
-          { kind: "trigger", icon: "in", label: "Incoming Request", desc: "Another service sends an HTTP request." },
-          { kind: "trigger", icon: "hook", label: "Webhook", desc: "The webhook node receives the request and starts the workflow." },
-          { kind: "process", icon: "flow", label: "Workflow Logic", desc: "The request data is processed." },
-          { kind: "output", icon: "reply", label: "Response", desc: "A response is returned to the caller." },
-        ],
-      }],
-    },
-  },
-  {
-    id: "scheduled-automation",
-    title: "Scheduled Automation",
-    status: "demo",
-    layout: "compact",
-    description: "A scheduled workflow that checks a Google Sheet, fetches a quote from an API, lets an AI agent with Wikipedia write the message, then emails it and logs it back to the sheet.",
-    tech: ["n8n", "Schedule trigger", "Google Sheets", "Gemini", "Gmail"],
-    screenshot: {
-      src: "scheduled-workflow.jpg",
-      alt: "n8n workflow: Schedule Trigger, If, Get rows from Google Sheets, If, HTTP Request to a quotes API, an AI Agent with Google Gemini, memory and a Wikipedia tool, then Gmail send message and append row in Google Sheets.",
-      caption: "The actual n8n scheduled workflow.",
-    },
-    workflow: {
-      summary: "A schedule starts the workflow automatically at set intervals.",
-      lanes: [{
-        nodes: [
-          { kind: "trigger", icon: "clock", label: "Schedule Trigger", desc: "Runs the workflow at a defined interval." },
-          { kind: "process", icon: "flow", label: "Workflow Steps", desc: "The scheduled steps run in order." },
-          { kind: "output", icon: "check", label: "Result", desc: "The run finishes with its result." },
-        ],
-      }],
-    },
-  },
-  {
-    id: "weather-api-report",
-    title: "Weather Report Automation",
-    status: "demo",
-    layout: "compact",
-    description: "Calls the OpenWeather API on a schedule, has an AI agent turn the data into a readable update, and emails it through Gmail.",
-    tech: ["n8n", "HTTP Request", "OpenWeather API", "Gemini", "Gmail"],
-    screenshot: {
-      src: "weather-workflow.jpg",
+      src: "weather-workflow.jpg", w: 980, h: 440,
       alt: "n8n workflow: Schedule Trigger or manual trigger, HTTP Request to the OpenWeather API, an AI Agent with a Google Gemini chat model, then Gmail send message.",
-      caption: "The actual n8n workflow for the weather report.",
     },
-    workflow: { summary: "", lanes: [] },
+  },
+  {
+    id: "rag-document-qa",
+    category: "data-rag",
+    title: "RAG Document Q&A Assistant",
+    status: "ai",
+    layout: "feature",
+    description:
+      "Two connected workflows. The first downloads a document from Google Drive, embeds it with Ollama and stores it in Pinecone. The second answers chat questions with a Groq-powered question-and-answer chain that retrieves the most relevant passages from Pinecone.",
+    features: ["Google Drive document ingestion", "Ollama embeddings", "Pinecone vector storage", "Retrieval-based answers", "Groq chat model"],
+    tech: ["n8n", "Google Drive", "Pinecone", "Ollama", "Groq"],
+    screenshot: {
+      src: "rag-workflow.jpg", w: 1385, h: 480,
+      alt: "Two n8n workflows: a file downloaded from Google Drive is embedded with Ollama and stored in Pinecone; a chat message goes to a Question and Answer Chain using a Groq chat model and a Pinecone vector store retriever.",
+    },
   },
   {
     id: "knowledge-base-loader",
-    title: "Knowledge Base Loader",
-    status: "demo",
-    layout: "compact",
-    description: "Reads text files from disk, embeds them with Google Gemini and stores them in a Qdrant vector store, ready for an AI assistant to search.",
-    tech: ["n8n", "Qdrant", "Gemini embeddings"],
+    category: "data-rag",
+    title: "Knowledge Base Loader for Qdrant",
+    status: "functional",
+    layout: "feature",
+    description:
+      "Reads text files from disk, extracts their content, creates Google Gemini embeddings and stores them in a Qdrant vector store, ready for an AI assistant to search.",
+    features: ["Reads files from disk", "Text extraction", "Gemini embeddings", "Qdrant vector storage"],
+    tech: ["n8n", "Qdrant", "Google Gemini"],
     screenshot: {
-      src: "knowledge-loader-workflow.jpg",
+      src: "knowledge-loader-workflow.jpg", w: 925, h: 325,
       alt: "n8n workflow: manual trigger, Read Files from Disk, Extract from File, then a Qdrant Vector Store using Google Gemini embeddings and a default data loader.",
-      caption: "The actual n8n workflow that loads the knowledge base.",
     },
-    workflow: { summary: "", lanes: [] },
   },
 ];
 
 const STATUS = {
-  demo: { label: "Working personal demo", cls: "badge--demo" },
-  prototype: { label: "In progress · Prototype", cls: "badge--prototype" },
-  learning: { label: "Learning project", cls: "badge--learning" },
+  functional: { label: "Functional automation", cls: "badge--functional" },
+  ai: { label: "AI automation", cls: "badge--ai" },
+  agent: { label: "AI agent", cls: "badge--agent" },
 };
 
 /* ---------------- 3. Services ---------------- */
@@ -1593,132 +1396,29 @@ const ICONS = {
 };
 const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ICONS.flow}</svg>`;
 
-const KIND_LABEL = { trigger: "Trigger", process: "Step", ai: "AI", integration: "App", output: "Output" };
-
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 /* Small helper for escaping data text into HTML */
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-/* =========================================================
-   Workflow diagram component
-   ========================================================= */
-function renderWorkflow(project, horizontal) {
-  const wf = document.createElement("div");
-  wf.className = "wf" + (horizontal ? " wf--h" : "");
-  const lanes = project.workflow.lanes;
-
-  const lanesHtml = lanes.map((lane, li) => {
-    const steps = lane.nodes.map((n, i) => {
-      const branches = n.branches
-        ? `<div class="wf-branches" aria-label="Feature branches">${n.branches.map((b) => `<span class="wf-branch">${esc(b)}</span>`).join("")}</div>`
-        : "";
-      return `<li class="wf-step${n.branches ? " wf-step--branching" : ""}">
-        ${i > 0 ? '<span class="wf-conn" aria-hidden="true"></span>' : ""}
-        <div class="wf-node kind-${n.kind}" tabindex="0" data-label="${esc(n.label)}" data-desc="${esc(n.desc)}"
-             aria-label="${esc(KIND_LABEL[n.kind])}: ${esc(n.label)}. ${esc(n.desc)}">
-          <span class="wf-icon">${icon(n.icon)}</span>
-          <span class="wf-text">
-            <span class="wf-kind">${KIND_LABEL[n.kind]}</span>
-            <span class="wf-label">${esc(n.label)}</span>
-          </span>
-          ${branches}
-        </div>
-      </li>`;
-    }).join("");
-    return `<div class="wf-lane">
-      ${lane.label ? `<p class="wf-lane-label">${esc(lane.label)}</p>` : ""}
-      <ol class="wf-track" aria-label="${esc(project.title)} workflow${lane.label ? ", " + esc(lane.label) : ""}" data-lane="${li}">${steps}</ol>
-    </div>`;
-  }).join("");
-
-  wf.innerHTML = `
-    <div class="wf-lanes">${lanesHtml}</div>
-    <div class="wf-foot">
-      <button class="wf-play" type="button" aria-label="Play the ${esc(project.title)} workflow simulation">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
-        <span class="wf-play-text">Play workflow</span>
-      </button>
-      <p class="wf-detail" aria-live="polite">${esc(project.workflow.summary)}</p>
-    </div>
-    <p class="wf-note">Illustrative diagram. Not an n8n screenshot or a live integration.</p>`;
-
-  const detail = wf.querySelector(".wf-detail");
-  const showNode = (node) => {
-    detail.innerHTML = `<strong>${esc(node.dataset.label)}</strong> — ${esc(node.dataset.desc)}`;
-  };
-  wf.querySelectorAll(".wf-node").forEach((node) => {
-    node.addEventListener("mouseenter", () => showNode(node));
-    node.addEventListener("focus", () => showNode(node));
-  });
-
-  wf.querySelector(".wf-play").addEventListener("click", () => playWorkflow(wf, project));
-  return wf;
-}
-
-/* Animates nodes and connectors in order. Clicking again restarts it.
-   This is a visual simulation only: no external service is called. */
-function playWorkflow(wf, project) {
-  (wf._timers || []).forEach(clearTimeout);
-  wf._timers = [];
-  wf.querySelectorAll(".is-on, .is-current").forEach((el) => el.classList.remove("is-on", "is-current"));
-
-  const btnText = wf.querySelector(".wf-play-text");
-  const detail = wf.querySelector(".wf-detail");
-  btnText.textContent = "Restart";
-  const stepMs = reduceMotion.matches ? 260 : 520;
-
-  let longest = 0;
-  wf.querySelectorAll(".wf-track").forEach((track) => {
-    let t = 0;
-    track.querySelectorAll(".wf-step").forEach((step) => {
-      const conn = step.querySelector(".wf-conn");
-      const node = step.querySelector(".wf-node");
-      if (conn) {
-        wf._timers.push(setTimeout(() => conn.classList.add("is-on"), t));
-        t += stepMs * 0.55;
-      }
-      wf._timers.push(setTimeout(() => {
-        wf.querySelectorAll(".is-current").forEach((el) => el.classList.remove("is-current"));
-        node.classList.add("is-on", "is-current");
-        if (wf.querySelectorAll(".wf-track").length === 1) showNodeText(detail, node, "Running");
-      }, t));
-      t += stepMs;
-      step.querySelectorAll(".wf-branch").forEach((b) => {
-        wf._timers.push(setTimeout(() => b.classList.add("is-on"), t - stepMs * 0.4));
-        t += stepMs * 0.35;
-      });
-    });
-    longest = Math.max(longest, t);
-  });
-
-  wf._timers.push(setTimeout(() => {
-    wf.querySelectorAll(".is-current").forEach((el) => el.classList.remove("is-current"));
-    detail.innerHTML = `<strong>Simulation complete.</strong> ${esc(project.workflow.summary)}`;
-    btnText.textContent = "Replay workflow";
-  }, longest + 150));
-}
-
-/* Real n8n screenshot shown in place of the animated diagram.
-   Clicking the image opens it full size in a new tab. */
+/* Real n8n screenshot. Clicking the image opens it full size in a new tab. */
 function renderScreenshot(project) {
   const s = project.screenshot;
+  const wide = project.layout === "wide";
   const fig = document.createElement("figure");
   fig.className = "wf-shot";
   fig.innerHTML = `
-    <a class="wf-shot-link" href="${esc(s.src)}" target="_blank" rel="noopener" aria-label="Open the ${esc(project.title)} workflow screenshot full size">
-      <img src="${esc(s.src)}" alt="${esc(s.alt)}" loading="lazy" decoding="async">
-      <span class="wf-shot-zoom" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>
-        View full size
-      </span>
-    </a>
-    <figcaption class="wf-note">${esc(s.caption)} Click to enlarge.</figcaption>`;
+    <div class="wf-shot-scroll"${wide && s.minWidth ? ` style="--shot-min:${s.minWidth}px"` : ""}>
+      <a class="wf-shot-link" href="${esc(s.src)}" target="_blank" rel="noopener" aria-label="Open the ${esc(project.title)} workflow screenshot full size">
+        <img src="${esc(s.src)}" alt="${esc(s.alt)}" width="${s.w}" height="${s.h}" loading="lazy" decoding="async">
+        <span class="wf-shot-zoom" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>
+          View full size
+        </span>
+      </a>
+    </div>
+    <figcaption class="wf-note">Actual n8n workflow screenshot. <span class="wf-swipe">Swipe sideways to follow it. </span>Tap to enlarge.</figcaption>`;
   return fig;
-}
-
-function showNodeText(detail, node, prefix) {
-  detail.innerHTML = `<strong>${prefix}: ${esc(node.dataset.label)}</strong> — ${esc(node.dataset.desc)}`;
 }
 
 /* =========================================================
@@ -1733,38 +1433,64 @@ function tagList(label, items, cls) {
 }
 
 function renderProjects() {
-  const featured = document.getElementById("featured-projects");
-  const compact = document.getElementById("compact-projects");
-  if (!featured || !compact) return;
-  const letters = "ABCDEFGHIJKLMNOP";
+  const groupsEl = document.getElementById("project-groups");
+  const navEl = document.getElementById("cat-nav-list");
+  if (!groupsEl) return;
+  const total = String(PROJECTS.length).padStart(2, "0");
+  let n = 0;
 
-  PROJECTS.forEach((p, i) => {
-    const s = STATUS[p.status];
-    const card = document.createElement("article");
-    card.id = p.id;
-    card.className = "proj proj--" + p.layout;
-    card.setAttribute("aria-labelledby", p.id + "-title");
+  PROJECT_CATEGORIES.forEach((cat) => {
+    const items = PROJECTS.filter((p) => p.category === cat.id);
+    if (!items.length) return;
 
-    const info = `
-      <div class="proj-info">
-        <div class="proj-meta">
-          <span class="badge ${s.cls}">${s.label}</span>
-          <span class="proj-idx">Project ${letters[i]}</span>
-        </div>
-        <h3 id="${p.id}-title">${esc(p.title)}</h3>
-        <p class="proj-desc">${esc(p.description)}</p>
-        ${p.layout === "feature" ? tagList("Features", p.features, "tag--feature") : ""}
-        ${tagList("Built with", p.tech, "")}
-        ${tagList("Explored, not confirmed dependencies", p.explored, "tag--explored")}
+    if (navEl) {
+      const li = document.createElement("li");
+      li.innerHTML = `<a href="#cat-${cat.id}">${esc(cat.title)}<span class="cat-count">${String(items.length).padStart(2, "0")}</span></a>`;
+      navEl.appendChild(li);
+    }
+
+    const group = document.createElement("section");
+    group.className = "proj-group";
+    group.id = "cat-" + cat.id;
+    group.setAttribute("aria-labelledby", "cat-" + cat.id + "-title");
+    group.innerHTML = `<div class="proj-group-head">
+        <h3 class="subhead" id="cat-${cat.id}-title">${esc(cat.title)}</h3>
+        <p>${esc(cat.blurb)}</p>
       </div>`;
-    card.innerHTML = info;
+    const list = document.createElement("div");
+    list.className = "proj-list";
+    group.appendChild(list);
 
-    const flowWrap = document.createElement("div");
-    flowWrap.className = "proj-flow";
-    flowWrap.appendChild(p.screenshot ? renderScreenshot(p) : renderWorkflow(p, p.layout === "feature"));
-    card.appendChild(flowWrap);
+    items.forEach((p) => {
+      n += 1;
+      const s = STATUS[p.status];
+      const card = document.createElement("article");
+      card.id = p.id;
+      card.className = "proj proj--" + p.layout;
+      card.setAttribute("aria-labelledby", p.id + "-title");
+      card.innerHTML = `
+        <div class="proj-info">
+          <div class="proj-main">
+            <div class="proj-meta">
+              <span class="badge ${s.cls}">${s.label}</span>
+              <span class="proj-idx">${String(n).padStart(2, "0")} / ${total}</span>
+            </div>
+            <h3 id="${p.id}-title">${esc(p.title)}</h3>
+            <p class="proj-desc">${esc(p.description)}</p>
+          </div>
+          <div class="proj-tags">
+            ${tagList("Key features", p.features, "tag--feature")}
+            ${tagList("Built with", p.tech, "")}
+          </div>
+        </div>`;
+      const flowWrap = document.createElement("div");
+      flowWrap.className = "proj-flow";
+      flowWrap.appendChild(renderScreenshot(p));
+      card.appendChild(flowWrap);
+      list.appendChild(card);
+    });
 
-    (p.layout === "feature" ? featured : compact).appendChild(card);
+    groupsEl.appendChild(group);
   });
 }
 
@@ -2239,6 +1965,7 @@ initHeroScene();
     [".about-copy > *", ""],
     [".fact", ""],
     [".proj", ""],
+    [".proj-group-head", ""],
     [".service", ""],
     [".skill-group", "reveal--scale"],
     [".process-step", ""],
@@ -2279,20 +2006,6 @@ initHeroScene();
     }
   } else {
     document.querySelector(".process-list")?.classList.add("is-in");
-  }
-
-  /* --- Auto-play each workflow the first time it scrolls into view --- */
-  if ("IntersectionObserver" in window) {
-    const wfo = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting) {
-          const btn = en.target.querySelector(".wf-play");
-          setTimeout(() => btn && btn.click(), allowMotion ? 450 : 0);
-          wfo.unobserve(en.target);
-        }
-      });
-    }, { threshold: 0.55 });
-    document.querySelectorAll(".wf").forEach((wf) => wfo.observe(wf));
   }
 
   /* --- Tech marquee (built from the SKILLS data) --- */
@@ -2346,7 +2059,7 @@ initHeroScene();
 
   /* --- Project cards: 3D tilt + spotlight --- */
   document.querySelectorAll(".proj").forEach((card) => {
-    const max = card.classList.contains("proj--feature") ? 3 : 6;
+    const max = card.classList.contains("proj--wide") ? 1.2 : 2;
     card.addEventListener("pointermove", (e) => {
       const r = card.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
